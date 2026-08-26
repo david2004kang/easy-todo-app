@@ -1,0 +1,7 @@
+{
+  "plugins": {
+    "mcp-tunnels": {
+      "enabled": true
+    }
+  }
+}

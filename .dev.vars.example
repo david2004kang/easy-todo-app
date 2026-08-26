@@ -1,0 +1,14 @@
+# Local development secrets for wrangler dev
+# Create a Google OAuth client at https://console.cloud.google.com/apis/credentials
+# Enable Google Drive API and Gmail API for the project.
+# Authorized redirect URI: http://localhost:8787/auth/google/callback
+#
+# Required OAuth scopes:
+# - openid email profile
+# - https://www.googleapis.com/auth/drive.file
+# - https://www.googleapis.com/auth/gmail.send
+
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REDIRECT_URI=http://localhost:8787/auth/google/callback
+TOKEN_ENCRYPTION_KEY=

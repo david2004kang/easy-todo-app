@@ -1,0 +1,51 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "easy-todo-app",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-08-26",
+	"compatibility_flags": ["nodejs_compat"],
+	"observability": {
+		"enabled": true,
+		"head_sampling_rate": 1
+	},
+	"upload_source_maps": true,
+	"dev": {
+		// Bind all interfaces so the host can reach wrangler via Dev Container port forwarding
+		"ip": "0.0.0.0",
+		"port": 8787
+	},
+	"kv_namespaces": [
+		{
+			"binding": "ROUTER",
+			"id": "f338982ec8bd42bc9391ac76191a8b74",
+			"preview_id": "be984e06dcfc4d73bfad95644eff6c28"
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "USER_TODO_DB",
+				"class_name": "UserTodoDB"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": ["UserTodoDB"]
+		}
+	],
+	"triggers": {
+		"crons": ["0 1 * * *"]
+	}
+	/**
+	 * Secrets (set via `wrangler secret put` or `.dev.vars` for local):
+	 * - GOOGLE_CLIENT_ID
+	 * - GOOGLE_CLIENT_SECRET
+	 * - TOKEN_ENCRYPTION_KEY
+	 */
+}

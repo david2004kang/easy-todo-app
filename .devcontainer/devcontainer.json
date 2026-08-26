@@ -1,0 +1,32 @@
+{
+  "name": "EASY-TODO-APP",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/workspaces/easy-todo-app",
+  "forwardPorts": [8787, 8976],
+  "portsAttributes": {
+    "8787": {
+      "label": "Wrangler Dev Server",
+      "onAutoForward": "notify"
+    },
+    "8976": {
+      "label": "Wrangler Login OAuth",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "remoteUser": "node",
+  "containerEnv": {
+    "WRANGLER_SEND_METRICS": "false",
+    "NPM_CONFIG_UPDATE_NOTIFIER": "false"
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}
